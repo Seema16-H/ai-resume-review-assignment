@@ -1,0 +1,70 @@
+{
+  "info": {
+    "name": "AI Resume Review Microservice",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000/api" },
+    { "key": "jobId", "value": "" },
+    { "key": "candidateId", "value": "" },
+    { "key": "reviewRequestId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": { "method": "GET", "url": "http://localhost:4000/health" }
+    },
+    {
+      "name": "Create Job",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/jobs",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Full-Stack Developer\",\n  \"description\": \"Build and maintain web applications using Node.js and React.\",\n  \"mandatorySkills\": [\"Node.js\", \"React\", \"PostgreSQL\"],\n  \"niceToHaveSkills\": [\"Docker\", \"AWS\"]\n}"
+        }
+      }
+    },
+    {
+      "name": "List Jobs",
+      "request": { "method": "GET", "url": "{{baseUrl}}/jobs" }
+    },
+    {
+      "name": "Create Candidate",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/candidates",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"resumeText\": \"5 years experience with Node.js, React and PostgreSQL building scalable APIs.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "List Candidates",
+      "request": { "method": "GET", "url": "{{baseUrl}}/candidates" }
+    },
+    {
+      "name": "Trigger Review",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/reviews",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"candidateId\": \"{{candidateId}}\",\n  \"jobDescriptionId\": \"{{jobId}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Review Result",
+      "request": { "method": "GET", "url": "{{baseUrl}}/reviews/{{reviewRequestId}}" }
+    },
+    {
+      "name": "Review History",
+      "request": { "method": "GET", "url": "{{baseUrl}}/reviews/history" }
+    }
+  ]
+}
